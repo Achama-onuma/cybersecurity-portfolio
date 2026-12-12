@@ -21,7 +21,7 @@ The most notable findings were:
 
 - `admin.ops` recorded five consecutive failed authentication attempts from one source IP address.
 - `j.ade` recorded four failed attempts followed by a successful login from the same source IP. An MFA approval event was also recorded.
-- `s.bello` recorded three failed authentication attempts with invalid-password reasons.
+- `s.bello` recorded three failed authentication attempts with invalid_password reasons.
 
 The findings indicate suspicious authentication patterns that warrant further investigation. However, the available dataset does not establish that any account was compromised.
 

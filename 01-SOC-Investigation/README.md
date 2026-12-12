@@ -1,54 +1,133 @@
-# SOC Investigation: Suspicious Authentication Activity
+# SOC Investigation: Authentication Log Analysis Using Splunk
 
-## Scenario
+## 1. Project Overview
 
-A fictional fintech employee account appears to experience repeated failed authentication attempts followed by a successful login from an unfamiliar source address. Your task is to review the synthetic authentication records, identify suspicious patterns, document the evidence, and recommend proportionate response actions.
+This project demonstrates a practical Security Operations Centre (SOC) investigation using Splunk Cloud Platform.
 
-**Dataset:** `data/authentication_events.csv`  
-**Queries:** `spl/queries.spl`  
-**Report:** `report/incident_report.md`
+The investigation focuses on analysing authentication logs, identifying suspicious login patterns, investigating repeated authentication failures and assessing potential account compromise indicators.
 
-## Learning objectives
+The exercise uses a synthetic dataset containing 20 authentication events.
 
-- Parse and filter authentication events.
-- Identify repeated failures and successful logins following failures.
-- Establish a basic event timeline.
-- Distinguish observed facts from hypotheses.
-- Recommend containment, investigation, and recovery steps.
+## 2. Scenario
 
-## Tools
+A fictional fintech environment records unusual authentication activity involving multiple employee accounts.
 
-- Splunk Enterprise or Splunk Free (where available)
-- CSV dataset supplied in `data/`
-- SPL queries supplied in `spl/queries.spl`
+The objective is to investigate the authentication records, identify unusual patterns, document evidence and recommend proportionate security response actions.
 
-## Import into Splunk
+## 3. Dataset
 
-1. Open Splunk and choose **Add Data**.
-2. Select **Upload** and choose `data/authentication_events.csv`.
-3. Set the source type to CSV (or configure field extraction if prompted).
-4. Give the data a dedicated index, for example `portfolio_auth`.
-5. Run the searches in `spl/queries.spl`, replacing the index name if you chose a different one.
+**File:** `data/authentication_events.csv`
 
-If you do not have Splunk installed, review the dataset and queries as a written exercise. Do not claim that you executed searches in Splunk unless you actually did.
+The dataset contains:
 
-## Key investigation questions
+| Field | Description |
+|---|---|
+| timestamp | Time of authentication event |
+| username | Account involved |
+| src_ip | Source IP address |
+| geo_label | Geographical label |
+| event_result | Authentication outcome |
+| reason | Authentication reason |
+| host | Destination system |
 
-1. Which accounts have the most failed logins?
-2. Which source IPs generated repeated failures?
-3. Did any account have a successful login after repeated failures?
-4. What additional evidence would you request before declaring an account compromised?
-5. What immediate actions would be proportionate?
+All records are synthetic and intended for educational purposes.
 
-## Evidence-handling note
+## 4. Tools and Technologies
 
-The supplied records are synthetic. Preserve the original CSV unchanged and record any transformations separately. The IP addresses are documentation-only example addresses and do not identify real users.
+- Splunk Cloud Platform
+- Search Processing Language (SPL)
+- CSV authentication logs
+- GitHub
 
-## Suggested screenshots
+## 5. Investigation Objectives
 
-After running the queries in your own Splunk lab, capture:
-- Overall event count and event types.
-- Failed logins grouped by source IP and username.
-- The event timeline for the account highlighted in your report.
+- Analyse successful and failed authentication events.
+- Identify accounts experiencing repeated login failures.
+- Investigate source IP addresses associated with suspicious activity.
+- Review authentication timelines.
+- Examine available MFA-related events.
+- Distinguish observed facts from assumptions.
+- Develop evidence-based investigation recommendations.
 
-Only include screenshots from searches you actually ran.
+## 6. Investigation Workflow
+
+### Step 1: Authentication Event Analysis
+
+Used SPL to count successful and failed authentication events.
+
+**Result:** 12 failed events and 8 successful events.
+
+### Step 2: Failed Login Analysis
+
+Grouped failed authentication attempts by username.
+
+**Findings:**
+- `admin.ops`: 5 failed attempts.
+- `j.ade`: 4 failed attempts.
+- `s.bello`: 3 failed attempts.
+
+### Step 3: Source IP Investigation
+
+Investigated source IP addresses associated with repeated failed authentication attempts.
+
+The five failed attempts against `admin.ops` originated from the same source IP and targeted the same host.
+
+### Step 4: Authentication Timeline Analysis
+
+Reviewed chronological activity for `j.ade`.
+
+Four failed login attempts were followed by a successful login from the same source IP.
+
+### Step 5: MFA Review
+
+Identified an MFA approval event associated with `j.ade`.
+
+MFA approval alone does not establish that authentication was legitimate.
+
+### Step 6: Security Assessment
+
+Evaluated the evidence and identified accounts requiring further investigation.
+
+## 7. Key Findings
+
+| Account | Failed attempts | Observation |
+|---|---:|---|
+| `admin.ops` | 5 | Repeated failures from the same source IP against the same host |
+| `j.ade` | 4 | Failed attempts followed by successful authentication and recorded MFA approval |
+| `s.bello` | 3 | Repeated invalid-password failures |
+
+These findings indicate suspicious authentication patterns but do not confirm account compromise.
+
+## 8. Skills Demonstrated
+
+- Splunk Cloud navigation and data ingestion.
+- SPL query writing.
+- Authentication log analysis.
+- Source IP investigation.
+- Event timeline analysis.
+- MFA event review.
+- Security alert triage.
+- Incident documentation.
+- Evidence-based recommendations.
+
+## 9. Project Files
+
+- [Authentication Dataset](data/authentication_events.csv)
+- [SPL Queries](spl/queries.spl)
+- [Incident Investigation Report](report/incident_report.md)
+
+## 10. Investigation Limitations
+
+This exercise uses synthetic authentication records.
+
+The available evidence does not establish whether any account was compromised, whether the source IP addresses were malicious or whether the MFA approval was legitimate.
+
+The example IP addresses are documentation-only addresses and must not be treated as real threat indicators.
+
+## 11. Conclusion
+
+This project provided practical experience investigating authentication anomalies using Splunk Cloud Platform.
+
+It demonstrates how a SOC analyst can identify suspicious login patterns, investigate relevant evidence, assess potential risks and document findings before recommending response actions.
+
+**Project classification:** Educational SOC lab using synthetic data.

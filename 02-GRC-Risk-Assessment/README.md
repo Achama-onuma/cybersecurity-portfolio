@@ -1,30 +1,18 @@
-# GRC Project: Information Security Risk Assessment for a Fictional Fintech
+## Risk Assessment Approach
 
-## Scenario
+The assessment follows a simple, qualitative risk assessment process:
 
-A fictional digital payments company, **Northstar Pay Ltd.**, is preparing an initial information security risk assessment. It processes customer information and payment-related data through a web application, cloud infrastructure, employee accounts, and third-party services.
+1. Identify key information assets and the business processes they support.
+2. Identify relevant threats and vulnerabilities.
+3. Assess the likelihood and potential business impact of each risk.
+4. Calculate the inherent risk score using:
 
-This exercise creates a simple risk register and proposes treatment actions. It is an educational simulation, not an audit, certification assessment, or legal compliance opinion.
+   Risk Score = Likelihood × Impact
 
-## Files
+5. Assign a risk level based on the resulting score.
+6. Recommend treatment actions and identify responsible owners.
+7. Map relevant treatment actions to ISO/IEC 27001:2022 control topics.
 
-- `risk_register.csv` – sample asset-based risk register.
-- `risk_assessment_methodology.md` – scoring method, assumptions, and limitations.
-- `control_mapping.csv` – high-level mapping of treatment themes to ISO/IEC 27001:2022 control topics.
+## Limitations
 
-## Learning objectives
-
-- Identify information assets and business processes.
-- Describe threats, vulnerabilities, and consequences.
-- Assess likelihood and impact consistently.
-- Prioritise risks.
-- Select risk treatment options.
-- Identify control themes and evidence needed to demonstrate implementation.
-
-## How to use
-
-Open the CSV files in Excel, Google Sheets, or LibreOffice Calc. Review each score and change it only when you can explain the supporting assumption or evidence. The scenario is fictional, so do not represent these ratings as measured facts about a real company.
-
-## Important standards note
-
-The control mapping is a learning aid based on broad ISO/IEC 27001:2022 control themes. It is not a complete Statement of Applicability, official interpretation, or certification checklist. Consult the licensed standard and qualified professionals for real-world implementation.
+This assessment uses fictional business information and illustrative risk ratings. The findings have not been validated against a real organisation's systems, policies, or operational environment.

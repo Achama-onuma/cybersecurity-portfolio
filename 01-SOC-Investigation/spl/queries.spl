@@ -1,0 +1,31 @@
+# Replace portfolio_auth with the index you selected during import.
+index=portfolio_auth
+| stats count by event_result, reason
+
+index=portfolio_auth event_result="failure"
+| stats count as failed_attempts by username, src_ip
+| sort - failed_attempts
+
+index=portfolio_auth
+| stats count(eval(event_result="failure")) as failures
+        count(eval(event_result="success")) as successes
+        values(src_ip) as source_addresses
+        min(_time) as first_seen
+        max(_time) as last_seen
+  by username
+| where failures > 0 AND successes > 0
+| convert ctime(first_seen) ctime(last_seen)
+
+index=portfolio_auth username="j.ade"
+| sort 0 _time
+| table _time username src_ip geo_label event_result reason host
+
+index=portfolio_auth event_result="failure"
+| bin _time span=5m
+| stats count as failures by _time, username, src_ip
+| where failures >= 3
+| sort - failures
+
+index=portfolio_auth host="admin-console-02" event_result="failure"
+| stats count as failures by username, src_ip
+| sort - failures

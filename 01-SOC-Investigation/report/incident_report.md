@@ -1,76 +1,217 @@
-# Incident Investigation Report – Suspicious Authentication Activity
+# SOC Incident Investigation Report
 
-**Project type:** Synthetic SOC investigation  
-**Environment:** Fictional fintech / simulated VPN and admin console logs  
-**Investigation date:** 18 November 2026 (dataset timestamps in UTC)  
-**Analyst:** Glory Onuma  
-**Status:** Training exercise – no real incident
+## Authentication Anomaly Investigation
 
-## 1. Executive summary
+**Analyst:** Glory Achama Onuma  
+**Project:** SOC Investigation – Splunk  
+**Environment:** Splunk Cloud Platform  
+**Data source:** `authentication_events.csv`  
+**Dataset type:** Synthetic authentication logs  
+**Investigation status:** Completed for the available dataset; further validation required
 
-Review of the synthetic authentication dataset identified two patterns requiring investigation:
+---
 
-- `j.ade` recorded four failed password attempts from `198.51.100.24`, followed by a successful authentication and an MFA-approved event from the same source.
-- `admin.ops` recorded five failed password attempts against `admin-console-02` from `192.0.2.90`, with no successful authentication in the supplied records.
+## 1. Executive Summary
 
-These records warrant triage but do not prove compromise or malicious intent. The dataset lacks device identity, MFA challenge details, endpoint telemetry, user confirmation, and corroborating session activity.
+This investigation analysed 20 synthetic authentication events using Splunk Cloud Platform and Search Processing Language (SPL).
 
-## 2. Scope and method
+The analysis identified repeated failed login attempts involving three user accounts: `admin.ops`, `j.ade`, and `s.bello`.
 
-The review covers 20 synthetic authentication events from a fictional VPN gateway and administrative console. Events are grouped by username, source IP, result, and time. SPL queries are supplied in `spl/queries.spl`.
+The most notable findings were:
 
-If you have not executed the queries in Splunk, describe them as prepared queries, not completed Splunk searches.
+- `admin.ops` recorded five consecutive failed authentication attempts from one source IP address.
+- `j.ade` recorded four failed attempts followed by a successful login from the same source IP. An MFA approval event was also recorded.
+- `s.bello` recorded three failed authentication attempts with invalid-password reasons.
 
-## 3. Key observations
+The findings indicate suspicious authentication patterns that warrant further investigation. However, the available dataset does not establish that any account was compromised.
 
-### Observation A – Account j.ade
+## 2. Investigation Objectives
 
-- Four failed password attempts occurred between 08:01:12Z and 08:02:41Z.
-- Successful authentication was recorded at 08:04:10Z.
-- An MFA-approved event was recorded at 08:07:22Z.
-- Subsequent session refresh and logout events were recorded.
+The objectives were to:
 
-**Assessment:** Repeated failures followed by a successful authentication may indicate user error, password spraying, or attempted account takeover. The supplied logs cannot distinguish these possibilities. The MFA event is recorded as approved, but does not establish how approval occurred or whether it was legitimate.
+1. Identify failed and successful authentication events.
+2. Determine which accounts experienced repeated login failures.
+3. Identify the source IP addresses associated with suspicious activity.
+4. Examine whether failed attempts were followed by successful authentication.
+5. Review available MFA evidence.
+6. Recommend appropriate investigation and response actions.
 
-### Observation B – Account admin.ops
+## 3. Tools and Technologies
 
-- Five failed password attempts occurred between 09:10:00Z and 09:11:31Z.
-- All attempts targeted `admin-console-02`.
-- No successful login for this account appears in the supplied dataset.
+- Splunk Cloud Platform
+- Search Processing Language (SPL)
+- CSV authentication event dataset
+- GitHub for project documentation
 
-**Assessment:** Repeated failed attempts against an administrative account warrant review. The records do not establish whether the activity was malicious, automated, or an authorised user error.
+## 4. Initial Findings
 
-## 4. Severity and confidence
+A total of 20 events were identified.
 
-**Suggested triage priority:** Medium, pending validation.
+| Authentication result | Events |
+|---|---:|
+| Failed | 12 |
+| Successful | 8 |
+| Total | 20 |
 
-Repeated failures and a subsequent success for one account, together with repeated failures against an administrative account, justify prompt review. Severity should be revised using business context, asset criticality, identity telemetry, and corroborating evidence.
+Failed events represented 60% of the dataset, while successful events represented 40%.
 
-**Confidence:** High that the patterns appear in this synthetic dataset; low confidence about intent or compromise.
+These figures describe the supplied sample and should not be interpreted as the organisation's normal authentication failure rate.
 
-## 5. Recommended response
+## 5. Detailed Investigation Findings
 
-1. Validate events against identity provider and VPN logs.
-2. Confirm with the account owner whether the login activity was expected.
-3. Review MFA method, challenge details, device identity, session creation, and conditional-access results.
-4. Check endpoint and email telemetry for suspicious activity around the same period.
-5. For `admin.ops`, verify whether the source address and attempts correspond to approved administrative activity.
-6. If compromise is corroborated, follow the organisation's incident-response process: revoke active sessions, reset credentials, review MFA factors, and preserve evidence.
-7. Consider rate limiting, account lockout, or adaptive authentication controls while accounting for denial-of-service risks from lockout abuse.
+### Finding 1: Repeated failures involving `admin.ops`
 
-## 6. Additional evidence required
+Five failed authentication attempts were identified for the `admin.ops` account.
 
-- Identity provider sign-in records and MFA audit events.
-- Device identifiers, user agent, and endpoint detection alerts.
-- VPN session details and geolocation source/accuracy.
-- User confirmation and approved access schedule.
-- Relevant email, DNS, firewall, and application audit logs.
-- Authentication policy and account privilege information.
+Observations:
 
-## 7. Limitations
+- Five failed attempts were recorded.
+- All attempts originated from the same source IP.
+- The same geographical label was associated with the attempts.
+- The same destination host was involved: `admin-console-02`.
+- The recorded failure reason was `invalid_password`.
+- No successful login was observed for this account in the supplied dataset.
 
-This is a small, deliberately constructed dataset. IP addresses use documentation-only ranges. Location labels are synthetic and should not be treated as reliable geolocation. There is no evidence of a real attack, real account, or real organisation.
+**Assessment:** The repeated attempts represent suspicious authentication activity. The account name suggests possible administrative significance, but its actual privileges were not verified.
 
-## 8. Conclusion
+**Recommended action:** Verify account privileges, investigate the source IP, confirm whether the activity was authorised, and review relevant authentication and endpoint logs.
 
-The exercise demonstrates a structured approach to reviewing authentication events, identifying patterns that merit triage, documenting uncertainty, and recommending evidence-led next steps. It does not establish that either account was compromised.
+### Finding 2: Failed attempts followed by successful authentication for `j.ade`
+
+Four failed login attempts were followed by a successful login.
+
+Observations:
+
+- Four failed attempts were recorded.
+- A successful login subsequently appeared.
+- The successful login originated from the same source IP as the preceding failures.
+- An MFA approval event was also recorded.
+
+**Assessment:** This sequence warrants further investigation because repeated failures followed by successful authentication can indicate password guessing or another authentication-related threat.
+
+However, the successful login and MFA approval do not independently prove that the account was compromised or that the login was legitimate.
+
+**Recommended action:** Confirm the activity with the account owner, review MFA details, examine device and session information, and correlate the events with other available security logs.
+
+### Finding 3: Repeated failures involving `s.bello`
+
+Three failed authentication attempts were identified for `s.bello`.
+
+Observations:
+
+- Three failed attempts were recorded.
+- The failure reason was `invalid_password`.
+- No successful login was observed in the events reviewed.
+
+**Assessment:** This is an authentication anomaly requiring contextual review. The available evidence is insufficient to establish malicious intent.
+
+**Recommended action:** Check whether the account owner experienced password issues and review the source IP and surrounding authentication activity.
+
+## 6. SPL Queries Used
+
+### Query 1: Count authentication outcomes
+
+```spl
+index=main
+| stats count by event_result
+```
+
+Purpose: Count successful and failed authentication events.
+
+### Query 2: Count failed attempts by username
+
+```spl
+index=main event_result="failure"
+| stats count as failed_attempts by username
+| sort - failed_attempts
+```
+
+Purpose: Identify accounts with the highest number of failed authentication attempts.
+
+### Query 3: Investigate failed attempts against an account
+
+```spl
+index=main username="admin.ops" event_result="failure"
+| stats count by src_ip, reason
+| sort - count
+```
+
+Purpose: Identify source IP addresses and failure reasons associated with the account.
+
+### Query 4: Review account authentication timeline
+
+```spl
+index=main username="j.ade"
+| sort 0 _time
+| table _time username src_ip event_result reason host
+```
+
+Purpose: Review the sequence of authentication events chronologically.
+
+### Query 5: Review MFA evidence
+
+```spl
+index=main username="j.ade"
+| search reason="*MFA*"
+| table timestamp username src_ip event_result reason host
+```
+
+Purpose: Identify MFA-related events in the available records.
+
+### Query 6: Compare source IPs across accounts
+
+```spl
+index=main
+| stats count by src_ip, username
+| sort - count
+```
+
+Purpose: Determine whether source IP addresses were associated with multiple usernames.
+
+## 7. Overall Risk Assessment
+
+| Account | Observed activity | Investigation priority |
+|---|---|---|
+| `admin.ops` | Five failed attempts against the same host from one IP | High |
+| `j.ade` | Four failures followed by success and recorded MFA approval | High |
+| `s.bello` | Three failed attempts | Moderate |
+
+These are provisional investigation priorities for this exercise, not formal incident severity ratings. The actual risk depends on account privileges, user confirmation, source reputation, device information and wider security telemetry.
+
+## 8. Recommended Response Actions
+
+1. Validate the activity with the relevant account owners.
+2. Confirm whether `admin.ops` has privileged access.
+3. Investigate the source IP addresses using approved internal security intelligence sources.
+4. Review MFA logs and session activity for `j.ade`.
+5. Check endpoint and VPN logs for related activity.
+6. Escalate confirmed unauthorised activity according to the organisation's incident response procedures.
+7. Consider containment measures only after appropriate validation and authorisation.
+
+## 9. Investigation Limitations
+
+This investigation used a synthetic dataset containing only 20 authentication events.
+
+The available records did not establish:
+
+- Whether any account was actually compromised.
+- Whether the source IP addresses were malicious.
+- Whether the MFA approval was legitimate.
+- The actual privileges assigned to `admin.ops`.
+- Whether additional endpoint, network or identity logs would change the assessment.
+
+The IP addresses in this exercise are documentation-only example addresses and must not be treated as real threat indicators.
+
+## 10. Conclusion
+
+The investigation demonstrated how Splunk and SPL can be used to identify authentication anomalies, compare account activity, examine source IP addresses and review MFA-related events.
+
+The most significant observations involved repeated failed authentication attempts against `admin.ops` and the sequence of failed attempts followed by successful authentication for `j.ade`.
+
+The investigation highlights the importance of evidence-based triage. Suspicious activity should be investigated and validated before an incident is declared or disruptive response actions are taken.
+
+---
+
+**Project classification:** Educational SOC lab  
+**Platform:** Splunk Cloud Platform  
+**Analyst:** Glory Achama Onuma

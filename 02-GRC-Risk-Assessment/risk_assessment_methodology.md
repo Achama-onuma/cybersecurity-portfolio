@@ -93,3 +93,17 @@ Review the register after material changes, significant incidents, supplier chan
 ## 6. Limitations
 
 This is a sample register for learning. It is not legal advice, a formal audit, a full enterprise risk assessment, a Statement of Applicability, or evidence of ISO/IEC 27001 certification.
+
+### Control implementation and effectiveness
+
+Each proposed control should be tracked through the following stages:
+
+1. Proposed – The control has been recommended but not implemented.
+2. Implemented – The control has been deployed or put into operation.
+3. Tested – Evidence has been collected to assess whether the control operates as intended.
+4. Effective – Testing supports the conclusion that the control is operating effectively.
+5. Needs improvement – Testing identifies weaknesses that require remediation.
+
+Evidence may include access review records, MFA configuration reports, backup restoration results, vulnerability scan reports, security monitoring records, and documented approval records.
+
+A control should not be classified as effective based on its existence alone. Its operation must be supported by appropriate evidence.

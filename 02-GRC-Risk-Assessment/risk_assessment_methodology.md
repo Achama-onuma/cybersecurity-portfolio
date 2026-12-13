@@ -39,6 +39,27 @@ Risk score = Likelihood × Impact.
 
 These thresholds are chosen for this learning exercise only. A real organisation should define and approve its own risk appetite and scoring criteria.
 
+
+### Residual risk assessment
+
+Residual risk is the level of risk remaining after proposed controls have been implemented and their effectiveness has been assessed.
+
+Residual likelihood and impact should be reassessed using the same 1–5 scales defined above.
+
+Residual risk score = Residual Likelihood × Residual Impact.
+
+The same illustrative risk bands apply:
+
+- 1–4: Low
+- 5–9: Moderate
+- 10–16: High
+- 17–25: Critical
+
+Residual scores should not be assumed or reduced simply because a control has been proposed. They should be updated only when implementation and effectiveness are supported by appropriate evidence.
+
+If controls have not yet been implemented or tested, residual risk should remain unassessed.
+
+
 ## 3. Treatment options
 
 - **Mitigate:** Introduce or improve controls to reduce likelihood and/or impact.

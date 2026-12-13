@@ -16,3 +16,11 @@ The assessment follows a simple, qualitative risk assessment process:
 ## Limitations
 
 This assessment uses fictional business information and illustrative risk ratings. The findings have not been validated against a real organisation's systems, policies, or operational environment.
+
+
+## Project Documents
+
+- [Risk Register](risk_register.csv) – Documents the identified risks and their ratings.
+- [Risk Assessment Methodology](risk_assessment_methodology.md) – Explains the assessment scales and scoring approach.
+- [Control Mapping](control_mapping.csv) – Maps identified risks to proposed ISO 27001:2022 Annex A controls.
+- [Statement of Applicability](statement_of_applicability.md) – Documents selected controls, applicability, justifications and implementation status.
